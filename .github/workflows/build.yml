@@ -7,6 +7,24 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+      - run: node test-settings-navigation.cjs
+      - run: node test-uniform-card-spacing.cjs
+      - run: node test-sidebar-folder-management.cjs
+      - run: node test-sidebar-save-rollback.cjs
+      - run: node test-sidebar-selector.cjs
+      - run: node test-note-draft-render.cjs
+      - run: node test-project-content-groups.cjs
+      - run: node test-project-content-save.cjs
+      - run: node test-dataset-tables.cjs
+      - run: node test-dataset-save.cjs
+      - run: node test-detail-rendering.cjs
+      - run: node test-template-dataset-colors.cjs
+      - run: node test-named-colors.cjs
+      - run: node test-task-drop-dimensions.cjs
+      - run: node test-literature-status.cjs
+      - run: node test-task-folders.cjs
+      - run: node test-project-card.cjs
+      - run: node test-page-layout.cjs
       - run: node test-timer-centering.cjs
       - run: node test-widescreen.cjs
       - run: node test-card-color.cjs
@@ -29,6 +47,24 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: node test-settings-navigation.cjs
+      - run: node test-uniform-card-spacing.cjs
+      - run: node test-sidebar-folder-management.cjs
+      - run: node test-sidebar-save-rollback.cjs
+      - run: node test-sidebar-selector.cjs
+      - run: node test-note-draft-render.cjs
+      - run: node test-project-content-groups.cjs
+      - run: node test-project-content-save.cjs
+      - run: node test-dataset-tables.cjs
+      - run: node test-dataset-save.cjs
+      - run: node test-detail-rendering.cjs
+      - run: node test-template-dataset-colors.cjs
+      - run: node test-named-colors.cjs
+      - run: node test-task-drop-dimensions.cjs
+      - run: node test-literature-status.cjs
+      - run: node test-task-folders.cjs
+      - run: node test-project-card.cjs
+      - run: node test-page-layout.cjs
       - run: node test-timer-centering.cjs
       - run: node test-widescreen.cjs
       - run: node test-card-color.cjs
