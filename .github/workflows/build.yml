@@ -92,7 +92,17 @@ jobs:
       - run: cargo install tauri-cli --version '^2' --locked
       - run: cargo tauri android init --ci
       - run: cargo tauri icon src-tauri/icons/icon.png
-      - run: cargo tauri android build --debug --apk --target aarch64
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-provider: basic
+      - name: Build Android with rate-limit retry
+        run: python tools/build-android.py
+      - name: Upload Android build logs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Android-build-logs
+          path: android-build-attempt-*.log
       - uses: actions/upload-artifact@v4
         with:
           name: Android-test-APK

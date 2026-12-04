@@ -74,3 +74,6 @@ Windows 可选择本地数据目录；Android 当前保存在应用私有目录�
 
 ## 0.5.14 设置图标与自然高度
 点击设置导航左侧的图标可逐项修改，支持输入emoji/符号、快捷图标和恢复默认，保持文字左对齐及8px间距。图标设置随JSON备份和原生同步保存。设置卡片单独改为按内容自然高度的紧凑分列，不再随同排最高卡片撑高；列间和上下卡片间距统一使用卡片间距，手机保持单列。设置导航自身也按内容确定高度，并保留独立滚动与折叠。
+
+
+Android build fix: Gradle dependency cache, two workers, and up to four delayed retries only for explicit HTTP 429 failures. Failed builds upload complete per-attempt logs. No dependency mirrors or application data changes.
