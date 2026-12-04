@@ -1,0 +1,11 @@
+use tauri::Manager;
+use std::sync::Mutex;
+struct FileLock(Mutex<()>);
+#[tauri::command]
+fn read_local(app:tauri::AppHandle)->Result<Option<String>,String>{let p=app.path().app_data_dir().map_err(|e|e.to_string())?.join("workbench.json");if !p.exists(){return Ok(None)}std::fs::read_to_string(p).map(Some).map_err(|e|e.to_string())}
+#[tauri::command]
+fn write_local(app:tauri::AppHandle,lock:tauri::State<FileLock>,data:String)->Result<(),String>{let _g=lock.0.lock().map_err(|_|"文件锁失败")?;serde_json::from_str::<serde_json::Value>(&data).map_err(|e|e.to_string())?;let d=app.path().app_data_dir().map_err(|e|e.to_string())?;std::fs::create_dir_all(&d).map_err(|e|e.to_string())?;let p=d.join("workbench.json");if p.exists(){std::fs::copy(&p,d.join("workbench.previous.json")).map_err(|e|e.to_string())?;}std::fs::write(&p,data).map_err(|e|e.to_string())}
+#[tauri::command]
+async fn dav_request(method:String,url:String,user:String,password:String,body:Option<String>,etag:Option<String>,create:bool)->Result<serde_json::Value,String>{if !url.starts_with("https://dav.jianguoyun.com/dav/research-workbench/"){return Err("仅允许指定的坚果云目录".into())}let m=reqwest::Method::from_bytes(method.as_bytes()).map_err(|e|e.to_string())?;if !["GET","PUT"].contains(&method.as_str()){return Err("不允许的请求".into())}let c=reqwest::Client::builder().timeout(std::time::Duration::from_secs(90)).redirect(reqwest::redirect::Policy::none()).build().map_err(|e|e.to_string())?;let mut r=c.request(m,url).basic_auth(user,Some(password));if let Some(b)=body{r=r.header("Content-Type","application/json").body(b)}if create{r=r.header("If-None-Match","*")}if let Some(e)=etag{r=r.header("If-Match",e)}let res=r.send().await.map_err(|_|"网络请求失败，请检查连接".to_string())?;let status=res.status().as_u16();let tag=res.headers().get("etag").and_then(|x|x.to_str().ok()).unwrap_or("").to_string();let text=res.text().await.map_err(|e|e.to_string())?;Ok(serde_json::json!({"status":status,"etag":tag,"text":text}))}
+#[cfg_attr(mobile, tauri::mobile_entry_point)]
+pub fn run(){tauri::Builder::default().manage(FileLock(Mutex::new(()))).invoke_handler(tauri::generate_handler![read_local,write_local,dav_request]).run(tauri::generate_context!()).expect("无法启动工作台");}
