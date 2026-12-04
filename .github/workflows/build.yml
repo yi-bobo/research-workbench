@@ -7,6 +7,9 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+      - run: node test-timer-centering.cjs
+      - run: node test-widescreen.cjs
+      - run: node test-card-color.cjs
       - run: node test-totals.cjs
       - run: node test-layout.cjs
       - run: node test-native.cjs
@@ -26,6 +29,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: node test-timer-centering.cjs
+      - run: node test-widescreen.cjs
+      - run: node test-card-color.cjs
       - run: node test-totals.cjs
       - run: node test-layout.cjs
       - run: node test-native.cjs
